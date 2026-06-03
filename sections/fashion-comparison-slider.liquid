@@ -1,0 +1,178 @@
+{{ 'fashion-landing.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'fashion-comparison.js' | asset_url }}" defer="defer"></script>
+
+<section class="fashion-comparison fashion-section" id="FashionComparison-{{ section.id }}">
+  <div class="fashion-page-width">
+    <fashion-comparison-slider class="fashion-comparison__slider" style="--slider-position: 50%">
+      <div class="fashion-comparison__container">
+        <div class="fashion-comparison__layer fashion-comparison__layer--after">
+          {%- if section.settings.image_after != blank -%}
+            {{
+              section.settings.image_after
+              | image_url: width: 1000
+              | image_tag: class: 'fashion-comparison__img', loading: 'lazy', alt: section.settings.label_after
+            }}
+          {%- else -%}
+            <img
+              class="fashion-comparison__img"
+              src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1000&h=1200&fit=crop&sat=150"
+              alt=""
+              loading="lazy"
+              width="1000"
+              height="1200"
+            >
+          {%- endif -%}
+          <span class="fashion-comparison__label fashion-comparison__label--after">{{ section.settings.label_after | escape }}</span>
+        </div>
+        <div class="fashion-comparison__layer fashion-comparison__layer--before" data-comparison-before>
+          {%- if section.settings.image_before != blank -%}
+            {{
+              section.settings.image_before
+              | image_url: width: 1000
+              | image_tag: class: 'fashion-comparison__img', loading: 'lazy', alt: section.settings.label_before
+            }}
+          {%- else -%}
+            <img
+              class="fashion-comparison__img"
+              src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=1000&h=1200&fit=crop&hue=220"
+              alt=""
+              loading="lazy"
+              width="1000"
+              height="1200"
+            >
+          {%- endif -%}
+          <span class="fashion-comparison__label fashion-comparison__label--before">{{ section.settings.label_before | escape }}</span>
+        </div>
+        <div class="fashion-comparison__handle" aria-hidden="true"></div>
+      </div>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        class="fashion-comparison__input"
+        aria-label="{{ section.settings.label_before | escape }} vs {{ section.settings.label_after | escape }}"
+      >
+    </fashion-comparison-slider>
+  </div>
+</section>
+
+{% stylesheet %}
+.fashion-comparison {
+  background: var(--fashion-white);
+  padding: 5rem 0;
+}
+.fashion-comparison__slider {
+  display: block;
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.fashion-comparison__container {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--fashion-radius);
+  overflow: hidden;
+}
+.fashion-comparison__layer {
+  position: absolute;
+  inset: 0;
+}
+.fashion-comparison__layer--before {
+  z-index: 2;
+  clip-path: inset(0 50% 0 0);
+}
+.fashion-comparison__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fashion-comparison__label {
+  position: absolute;
+  bottom: 1.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fashion-white);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--fashion-radius);
+}
+.fashion-comparison__label--before {
+  left: 1rem;
+}
+.fashion-comparison__label--after {
+  right: 1rem;
+}
+.fashion-comparison__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--slider-position, 50%);
+  width: 2px;
+  background: var(--fashion-white);
+  z-index: 3;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.fashion-comparison__handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fashion-white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.fashion-comparison__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+  margin: 0;
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Fashion Comparison",
+  "tag": "section",
+  "class": "section-fashion-comparison",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "Before image (left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "After image (right)"
+    },
+    {
+      "type": "text",
+      "id": "label_before",
+      "label": "Before label",
+      "default": "Pastel"
+    },
+    {
+      "type": "text",
+      "id": "label_after",
+      "label": "After label",
+      "default": "Vibrant"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fashion Comparison Slider"
+    }
+  ]
+}
+{% endschema %}

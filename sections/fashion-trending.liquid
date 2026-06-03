@@ -1,0 +1,142 @@
+{{ 'fashion-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="fashion-trending fashion-section" id="FashionTrending-{{ section.id }}">
+  <div class="fashion-page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="fashion-section__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="fashion-trending__grid">
+      {%- if section.settings.collection != blank -%}
+        {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+          {% render 'fashion-product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <div class="fashion-product-card" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '#' }}" class="fashion-product-card__link">
+              <div class="fashion-product-card__image-wrap">
+                {%- if block.settings.image != blank -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 600
+                    | image_tag: class: 'fashion-product-card__image', loading: 'lazy', alt: block.settings.title
+                  }}
+                {%- else -%}
+                  <img
+                    class="fashion-product-card__image"
+                    src="https://images.unsplash.com/photo-1551028711-00167b16eac5?w=600&h=800&fit=crop"
+                    alt=""
+                    loading="lazy"
+                    width="600"
+                    height="800"
+                  >
+                {%- endif -%}
+              </div>
+              <p class="fashion-product-card__title">{{ block.settings.title | escape }}</p>
+              <p class="fashion-product-card__price">{{ block.settings.price | escape }}</p>
+            </a>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.fashion-trending {
+  background: var(--fashion-white);
+  padding: 4rem 0;
+}
+.fashion-trending__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.fashion-product-card__link {
+  text-decoration: none;
+  color: inherit;
+}
+@media screen and (max-width: 989px) {
+  .fashion-trending__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media screen and (max-width: 549px) {
+  .fashion-trending__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Fashion Trending",
+  "tag": "section",
+  "class": "section-fashion-trending",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "TRENDING SELECTION"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Product Name"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$89.00"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fashion Trending",
+      "blocks": [
+        { "type": "product", "settings": { "title": "Leather Jacket", "price": "$249.00" } },
+        { "type": "product", "settings": { "title": "Green Tee", "price": "$45.00" } },
+        { "type": "product", "settings": { "title": "White Tank", "price": "$35.00" } },
+        { "type": "product", "settings": { "title": "Blue Shirt", "price": "$79.00" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

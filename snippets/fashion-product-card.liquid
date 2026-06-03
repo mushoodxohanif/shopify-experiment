@@ -1,0 +1,44 @@
+{% doc %}
+Renders a fashion landing product card.
+@param {product} product - Product object
+@param {string} [placeholder_seed] - Seed for placeholder image
+@param {string} [class] - Additional CSS class
+@example
+{% render 'fashion-product-card', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign card_class = 'fashion-product-card'
+  if class != blank
+    assign card_class = card_class | append: ' ' | append: class
+  endif
+-%}
+
+<div class="{{ card_class }}">
+  <a href="{{ product.url | default: '#' }}" class="fashion-product-card__link">
+    <div class="fashion-product-card__image-wrap">
+      {%- if product.featured_image != blank -%}
+        {{
+          product.featured_image
+          | image_url: width: 600
+          | image_tag: class: 'fashion-product-card__image', loading: 'lazy', alt: product.title
+        }}
+      {%- else -%}
+        <img
+          class="fashion-product-card__image"
+          src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&h=800&fit=crop"
+          alt=""
+          loading="lazy"
+          width="600"
+          height="800"
+        >
+      {%- endif -%}
+    </div>
+    <p class="fashion-product-card__title">{{ product.title | default: 'Product Name' }}</p>
+    {%- if product.price -%}
+      <p class="fashion-product-card__price">{{ product.price | money }}</p>
+    {%- else -%}
+      <p class="fashion-product-card__price">$89.00</p>
+    {%- endif -%}
+  </a>
+</div>

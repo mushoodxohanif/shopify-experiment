@@ -1,0 +1,149 @@
+{
+  "sections": {
+    "fashion_hero": {
+      "type": "fashion-hero",
+      "blocks": {
+        "cat_1": { "type": "category", "settings": { "label": "T-Shirts" } },
+        "cat_2": { "type": "category", "settings": { "label": "Pants" } },
+        "cat_3": { "type": "category", "settings": { "label": "Jackets" } },
+        "cat_4": { "type": "category", "settings": { "label": "Dresses" } },
+        "cat_5": { "type": "category", "settings": { "label": "Shoes" } },
+        "cat_6": { "type": "category", "settings": { "label": "Accessories" } }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5", "cat_6"],
+      "settings": {
+        "heading_serif": "Where Fashion",
+        "heading_script": "Meets Comfort",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "fashion_trending": {
+      "type": "fashion-trending",
+      "blocks": {
+        "p1": { "type": "product", "settings": { "title": "Leather Jacket", "price": "$249.00" } },
+        "p2": { "type": "product", "settings": { "title": "Green Tee", "price": "$45.00" } },
+        "p3": { "type": "product", "settings": { "title": "White Tank", "price": "$35.00" } },
+        "p4": { "type": "product", "settings": { "title": "Blue Shirt", "price": "$79.00" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": {
+        "heading": "TRENDING SELECTION",
+        "products_to_show": 4
+      }
+    },
+    "fashion_features": {
+      "type": "fashion-features",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "truck", "label": "Fast Delivery" } },
+        "f2": { "type": "feature", "settings": { "icon": "lock", "label": "Secure Payment" } },
+        "f3": { "type": "feature", "settings": { "icon": "support", "label": "24/7 Support" } },
+        "f4": { "type": "feature", "settings": { "icon": "return", "label": "Easy Returns" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": {}
+    },
+    "fashion_ultimate": {
+      "type": "fashion-ultimate-collection",
+      "blocks": {
+        "u1": { "type": "product", "settings": { "title": "Black Turtleneck", "price": "$69.00" } },
+        "u2": { "type": "product", "settings": { "title": "White Turtleneck", "price": "$69.00" } }
+      },
+      "block_order": ["u1", "u2"],
+      "settings": {
+        "heading": "The Ultimate Collection",
+        "button_label": "Shop All",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "fashion_arrivals": {
+      "type": "fashion-new-arrivals",
+      "blocks": {
+        "a1": { "type": "image", "settings": {} },
+        "a2": { "type": "image", "settings": {} },
+        "a3": { "type": "image", "settings": {} },
+        "a4": { "type": "image", "settings": {} },
+        "a5": { "type": "image", "settings": {} }
+      },
+      "block_order": ["a1", "a2", "a3", "a4", "a5"],
+      "settings": {
+        "heading": "NEW ARRIVALS",
+        "products_to_show": 5
+      }
+    },
+    "fashion_summer": {
+      "type": "fashion-summer-collection",
+      "blocks": {
+        "s1": { "type": "product", "settings": { "title": "Lavender Dress", "price": "$99.00" } },
+        "s2": { "type": "product", "settings": { "title": "Orange Dress", "price": "$109.00" } }
+      },
+      "block_order": ["s1", "s2"],
+      "settings": {
+        "heading": "Summer Collection",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "fashion_editorial": {
+      "type": "fashion-editorial",
+      "settings": {
+        "bg_text": "YOU WANT"
+      }
+    },
+    "fashion_style": {
+      "type": "fashion-style-for-everyone",
+      "blocks": {
+        "sq1": { "type": "square", "settings": {} },
+        "sq2": { "type": "square", "settings": {} },
+        "sq3": { "type": "square", "settings": {} },
+        "wide1": { "type": "wide", "settings": {} }
+      },
+      "block_order": ["sq1", "sq2", "sq3", "wide1"],
+      "settings": {
+        "heading": "STYLE FOR EVERYONE"
+      }
+    },
+    "fashion_brand": {
+      "type": "fashion-brand-statement",
+      "settings": {
+        "line_before": "OUTFITS DESIGNED TO",
+        "script_word": "Express",
+        "line_after": "YOUR TRUE IDENTITY."
+      }
+    },
+    "fashion_comparison": {
+      "type": "fashion-comparison-slider",
+      "settings": {
+        "label_before": "Pastel",
+        "label_after": "Vibrant"
+      }
+    },
+    "fashion_look": {
+      "type": "fashion-shop-the-look",
+      "blocks": {
+        "l1": { "type": "image", "settings": {} },
+        "l2": { "type": "image", "settings": {} },
+        "l3": { "type": "image", "settings": {} },
+        "l4": { "type": "image", "settings": {} },
+        "l5": { "type": "image", "settings": {} }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "settings": {
+        "heading": "SHOP THE LOOK"
+      }
+    }
+  },
+  "order": [
+    "fashion_hero",
+    "fashion_trending",
+    "fashion_features",
+    "fashion_ultimate",
+    "fashion_arrivals",
+    "fashion_summer",
+    "fashion_editorial",
+    "fashion_style",
+    "fashion_brand",
+    "fashion_comparison",
+    "fashion_look"
+  ]
+}
