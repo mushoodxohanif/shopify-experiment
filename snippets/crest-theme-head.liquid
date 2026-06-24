@@ -1,0 +1,27 @@
+{%- liquid
+  assign accent = settings.accent_color | default: '#a8d44f'
+-%}
+<style>
+  :root {
+    --green: {{ accent }};
+    --green-hot: color-mix(in srgb, {{ accent }} 75%, white);
+    --green-deep: color-mix(in srgb, {{ accent }} 70%, black);
+    --green-glow: color-mix(in srgb, {{ accent }} 35%, transparent);
+    --green-tint: color-mix(in srgb, {{ accent }} 12%, transparent);
+    --green-faint: color-mix(in srgb, {{ accent }} 6%, transparent);
+  }
+</style>
+
+<script>
+  (function () {
+    var stored = localStorage.getItem('crest-theme');
+    var root = document.documentElement;
+    if (stored === 'light') {
+      root.setAttribute('data-theme', 'light');
+    } else if (stored === 'dark') {
+      root.removeAttribute('data-theme');
+    } else if ({{ settings.default_light_mode | json }}) {
+      root.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>

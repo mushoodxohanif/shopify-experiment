@@ -1,0 +1,26 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ 'gift_card.card' | t | default: 'Gift card' }}</title>
+    {{ 'crest-base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="crest-theme" style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 32px;">
+    <div class="contact-form" style="max-width: 480px; width: 100%; text-align: center;">
+      <h1 style="font-size: 28px; margin-bottom: 16px;">{{ shop.name }}</h1>
+      <p style="font-size: 32px; font-weight: 700; color: var(--green); margin-bottom: 8px;">
+        {{ gift_card.balance | money }}
+      </p>
+      <p style="color: var(--muted); margin-bottom: 24px;">{{ gift_card.code }}</p>
+
+      {% if gift_card.enabled == false or gift_card.expired %}
+        <p style="color: #e57373;">{{ 'gift_card.expired' | t | default: 'This gift card has expired' }}</p>
+      {% endif %}
+
+      <a href="{{ shop.url }}" class="solid-btn">{{ 'cart.continue_shopping' | t }}</a>
+    </div>
+  </body>
+</html>

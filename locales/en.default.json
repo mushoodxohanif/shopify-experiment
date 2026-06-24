@@ -1,0 +1,172 @@
+{
+  "404": {
+    "kicker": "Error",
+    "title": "Page not found",
+    "not_found": "The page you requested does not exist.",
+    "back_to_shopping": "Back to products",
+    "back_home": "Back to home"
+  },
+  "cart": {
+    "title": "Your cart",
+    "product": "Product",
+    "checkout": "Checkout",
+    "update": "Update cart",
+    "remove": "Remove",
+    "empty": "Your cart is empty.",
+    "continue_shopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "quantity": "Quantity"
+  },
+  "collection": {
+    "empty": "No products in this collection."
+  },
+  "page": {
+    "breadcrumb_home": "Home"
+  },
+  "labels": {
+    "collection": "Collection"
+  },
+  "gift_card": {
+    "card": "Gift card",
+    "expired": "This gift card has expired"
+  },
+  "crest": {
+    "header": {
+      "tagline_top": "Industrial",
+      "tagline_bottom": "LED Systems",
+      "nav_home": "Home",
+      "nav_solutions": "Solutions",
+      "nav_case_studies": "Case Studies",
+      "nav_industries": "Industries",
+      "nav_about": "About",
+      "cart": "Cart",
+      "account": "Account",
+      "theme_toggle": "Toggle color theme"
+    },
+    "footer": {
+      "solutions": "Solutions",
+      "company": "Company",
+      "contact": "Contact",
+      "copyright": "© {{ year }} {{ shop_name }}. All rights reserved."
+    },
+    "index": {
+      "kicker": "Industrial LED",
+      "title": "Engineered for demanding environments",
+      "lead": "Explore Crest luminaires built for production halls, warehouses, and industrial applications.",
+      "cta": "View all products",
+      "featured_kicker": "Catalog",
+      "featured": "Featured products"
+    },
+    "product": {
+      "placeholder_title": "Product page",
+      "placeholder_body": "Full Crest product sections will render here.",
+      "breadcrumb_home": "Home",
+      "breadcrumb_products": "Products",
+      "breadcrumb_category_default": "Industrial Indoor",
+      "hero_eyebrow_default": "Tri-Proof · Industrial Indoor",
+      "share": "Share",
+      "version_label": "Version",
+      "gtin_label": "GTIN:",
+      "carton_label": "Carton / {{ quantity }}",
+      "datasheet": "Data sheet",
+      "add_to_cart": "Add to cart",
+      "contact_sales": "Contact sales",
+      "tools_label": "Tools",
+      "details_kicker": "Product details",
+      "accordion_description": "Product description",
+      "accordion_technical": "Technical data",
+      "key_specs": "Key specs",
+      "spec_wattage": "Wattage",
+      "spec_flux": "Luminous flux",
+      "spec_efficacy": "Efficacy",
+      "spec_cct": "CCT",
+      "spec_cri": "CRI",
+      "spec_beam": "Beam angle",
+      "spec_ip": "IP rating",
+      "spec_ik": "IK rating",
+      "spec_lifespan": "Lifespan",
+      "spec_warranty": "Warranty",
+      "request_quote": "Request a quote",
+      "compare_kicker": "Compare products",
+      "compare_search_placeholder": "Search products, watts, lumens, kelvins…",
+      "compare_toggle": "Compare",
+      "compare_filters": "more filters",
+      "compare_tray_label": "Comparing",
+      "compare_clear": "Clear",
+      "compare_now": "Compare now",
+      "compare_close": "Close",
+      "view_product": "View product",
+      "related_prev": "Previous products",
+      "related_next": "Next products",
+      "contact_tabs_label": "Contact options",
+      "contact_tab_sample": "Order a sample",
+      "contact_tab_ask": "Ask about the product",
+      "contact_success": "Thanks for reaching out. Our team will reply within one business day.",
+      "contact_name": "Full Name *",
+      "contact_email": "E-mail *",
+      "contact_phone": "Phone Number",
+      "contact_message": "Please enter your message.",
+      "contact_attachment_hint": "If your attachment is larger than 100MB, include a download link in the message.",
+      "contact_privacy": "Privacy Policy",
+      "contact_submit": "Submit"
+    }
+  },
+  "customers": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "create_account": "Create account",
+      "forgot_password": "Forgot password?"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "logout": "Log out",
+      "orders": "Order history",
+      "addresses": "Addresses",
+      "view_addresses": "View addresses"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "back": "Back to account"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "add": "Add address",
+      "back": "Back to account"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate"
+    },
+    "reset_password": {
+      "title": "Reset password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    }
+  },
+  "password": {
+    "title": "Opening soon",
+    "password": "Password",
+    "enter": "Enter"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search products",
+    "submit": "Search",
+    "no_results_html": "No results found for {{ terms }}",
+    "results_for_html": "{{ count }} results for {{ terms }}"
+  }
+}

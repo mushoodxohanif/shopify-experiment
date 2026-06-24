@@ -1,0 +1,33 @@
+{% layout 'theme' %}
+
+<section class="section-pad crest-customer">
+  <div class="contact-form" style="max-width: 480px; margin: 0 auto;">
+    <h1 class="section-title" style="font-size: 32px;">{{ 'customers.login.title' | t }}</h1>
+
+    {% form 'customer_login' %}
+      {% if form.errors %}
+        <div class="lead" style="color: #e57373; margin-bottom: 16px;">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+
+      <label for="customer-email" style="display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+        {{ 'customers.login.email' | t }}
+      </label>
+      <input class="f-in" type="email" name="customer[email]" id="customer-email" autocomplete="email" style="margin-bottom: 16px; border-radius: 8px;">
+
+      <label for="customer-password" style="display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+        {{ 'customers.login.password' | t }}
+      </label>
+      <input class="f-in" type="password" name="customer[password]" id="customer-password" autocomplete="current-password" style="margin-bottom: 24px; border-radius: 8px;">
+
+      <button type="submit" class="solid-btn">{{ 'customers.login.submit' | t }}</button>
+    {% endform %}
+
+    <p class="lead" style="margin-top: 24px;">
+      <a href="{{ routes.account_register_url }}" style="color: var(--green);">{{ 'customers.login.create_account' | t }}</a>
+      &nbsp;·&nbsp;
+      <a href="{{ routes.account_recover_url }}" style="color: var(--green);">{{ 'customers.login.forgot_password' | t }}</a>
+    </p>
+  </div>
+</section>

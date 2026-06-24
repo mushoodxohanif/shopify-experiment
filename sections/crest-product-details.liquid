@@ -1,0 +1,295 @@
+{%- liquid
+  assign title_highlight = section.settings.title_highlight
+  if title_highlight == blank
+    assign title_highlight = product.title | split: ' ' | first
+  endif
+
+  assign description_html = product.description
+  if description_html == blank
+    assign description_html = section.settings.default_description
+  endif
+
+  assign efficacy = product.metafields.custom.efficacy.value | default: section.settings.spec_efficacy
+  assign flux = product.metafields.custom.luminous_flux.value | default: section.settings.spec_flux
+  assign wattage = product.metafields.custom.wattage.value | default: section.settings.spec_wattage
+  assign cct = product.metafields.custom.cct.value | default: section.settings.spec_cct
+  assign cri = product.metafields.custom.cri.value | default: section.settings.spec_cri
+  assign beam_angle = product.metafields.custom.beam_angle.value | default: section.settings.spec_beam_angle
+  assign ip_rating = product.metafields.custom.ip_rating.value | default: section.settings.spec_ip_rating
+  assign ik_rating = product.metafields.custom.ik_rating.value | default: section.settings.spec_ik_rating
+  assign lifespan = product.metafields.custom.lifespan.value | default: section.settings.spec_lifespan
+  assign warranty = product.metafields.custom.warranty.value | default: section.settings.spec_warranty
+  assign series_pill = product.metafields.custom.series_tagline.value | default: section.settings.series_pill
+-%}
+
+<section class="details">
+  <div class="section-pad details-inner">
+    <div>
+      <div class="kicker"><span class="pre">//</span> {{ 'crest.product.details_kicker' | t }}</div>
+      <h2 class="section-title">
+        {{ section.settings.heading_prefix }}
+        <span class="hl">{{ title_highlight }}</span>{{ section.settings.heading_suffix }}
+      </h2>
+
+      <div class="acc-list" id="accList">
+        <div class="acc-item open">
+          <button type="button" class="acc-head">
+            {{ 'crest.product.accordion_description' | t }}
+            <span class="plus">+</span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-body-inner rte">
+              {{ description_html }}
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button type="button" class="acc-head">
+            {{ 'crest.product.accordion_technical' | t }}
+            <span class="plus">+</span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <div class="spec-table">
+                {%- if wattage != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_wattage' | t }}</div><div class="v">{{ wattage }}</div></div>
+                {%- endif -%}
+                {%- if flux != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_flux' | t }}</div><div class="v hl">{{ flux }}</div></div>
+                {%- endif -%}
+                {%- if efficacy != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_efficacy' | t }}</div><div class="v hl">{{ efficacy }}</div></div>
+                {%- endif -%}
+                {%- if cct != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_cct' | t }}</div><div class="v">{{ cct }}</div></div>
+                {%- endif -%}
+                {%- if cri != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_cri' | t }}</div><div class="v">{{ cri }}</div></div>
+                {%- endif -%}
+                {%- if beam_angle != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_beam' | t }}</div><div class="v">{{ beam_angle }}</div></div>
+                {%- endif -%}
+                {%- if ip_rating != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_ip' | t }}</div><div class="v">{{ ip_rating }}</div></div>
+                {%- endif -%}
+                {%- if ik_rating != blank -%}
+                  <div class="cell"><div class="k">{{ 'crest.product.spec_ik' | t }}</div><div class="v">{{ ik_rating }}</div></div>
+                {%- endif -%}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'accordion' -%}
+            <div class="acc-item" {{ block.shopify_attributes }}>
+              <button type="button" class="acc-head">
+                {{ block.settings.title }}
+                <span class="plus">+</span>
+              </button>
+              <div class="acc-body">
+                <div class="acc-body-inner rte">
+                  {{ block.settings.body }}
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <aside class="spec-side">
+      <div class="spec-side-head">
+        <span class="lbl">{{ 'crest.product.key_specs' | t }}</span>
+        <span class="pill">{{ series_pill }}</span>
+      </div>
+      <div class="spec-side-body">
+        {%- if efficacy != blank -%}
+          <div class="spec-row"><span class="k">{{ 'crest.product.spec_efficacy' | t }}</span><span class="v hl">{{ efficacy }}</span></div>
+        {%- endif -%}
+        {%- if flux != blank -%}
+          <div class="spec-row"><span class="k">{{ 'crest.product.spec_flux' | t }}</span><span class="v">{{ flux }}</span></div>
+        {%- endif -%}
+        {%- if wattage != blank -%}
+          <div class="spec-row"><span class="k">{{ 'crest.product.spec_wattage' | t }}</span><span class="v">{{ wattage }}</span></div>
+        {%- endif -%}
+        {%- if cct != blank -%}
+          <div class="spec-row"><span class="k">{{ 'crest.product.spec_cct' | t }}</span><span class="v">{{ cct }}</span></div>
+        {%- endif -%}
+        {%- if ip_rating != blank -%}
+          <div class="spec-row"><span class="k">{{ 'crest.product.spec_ip' | t }}</span><span class="v">{{ ip_rating }}</span></div>
+        {%- endif -%}
+        {%- if lifespan != blank -%}
+          <div class="spec-row"><span class="k">{{ 'crest.product.spec_lifespan' | t }}</span><span class="v hl">{{ lifespan }}</span></div>
+        {%- endif -%}
+        {%- if warranty != blank -%}
+          <div class="spec-row"><span class="k">{{ 'crest.product.spec_warranty' | t }}</span><span class="v">{{ warranty }}</span></div>
+        {%- endif -%}
+      </div>
+      <div class="spec-side-foot">
+        <a href="#contact" class="solid-btn" style="width:100%;">
+          {{ 'crest.product.request_quote' | t }}
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product details",
+  "class": "crest-product-details",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Everything about the"
+    },
+    {
+      "type": "text",
+      "id": "title_highlight",
+      "label": "Heading highlight (defaults to first word of title)"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "."
+    },
+    {
+      "type": "richtext",
+      "id": "default_description",
+      "label": "Default description (when product description is empty)",
+      "default": "<p>The Crest Tri-Proof CR-T8-T60W-TPS is a sealed industrial luminaire engineered for the harshest production environments — dust, humidity, vibration, and round-the-clock operation. Rated IP65 with a polycarbonate body and stainless clips, it delivers a flicker-free 9,600 lumens at a market-leading 160 lm/W.</p><p>Purpose-built for bottling lines, textile mills, warehouses and food-processing floors, the Tri-Proof installs 1-for-1 against legacy fluorescent battens — typically halving energy draw while doubling usable light on the floor.</p>"
+    },
+    {
+      "type": "text",
+      "id": "series_pill",
+      "label": "Sidebar series pill",
+      "default": "PRO SERIES"
+    },
+    {
+      "type": "header",
+      "content": "Default technical specs"
+    },
+    {
+      "type": "text",
+      "id": "spec_wattage",
+      "label": "Wattage",
+      "default": "60 W"
+    },
+    {
+      "type": "text",
+      "id": "spec_flux",
+      "label": "Luminous flux",
+      "default": "9,600 lm"
+    },
+    {
+      "type": "text",
+      "id": "spec_efficacy",
+      "label": "Efficacy",
+      "default": "160 lm/W"
+    },
+    {
+      "type": "text",
+      "id": "spec_cct",
+      "label": "CCT",
+      "default": "4000 K"
+    },
+    {
+      "type": "text",
+      "id": "spec_cri",
+      "label": "CRI",
+      "default": "> 80 Ra"
+    },
+    {
+      "type": "text",
+      "id": "spec_beam_angle",
+      "label": "Beam angle",
+      "default": "120°"
+    },
+    {
+      "type": "text",
+      "id": "spec_ip_rating",
+      "label": "IP rating",
+      "default": "IP65"
+    },
+    {
+      "type": "text",
+      "id": "spec_ik_rating",
+      "label": "IK rating",
+      "default": "IK08"
+    },
+    {
+      "type": "text",
+      "id": "spec_lifespan",
+      "label": "Lifespan",
+      "default": "50,000 h"
+    },
+    {
+      "type": "text",
+      "id": "spec_warranty",
+      "label": "Warranty",
+      "default": "5 years"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Accordion panel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Packaging information"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Content",
+          "default": "<p>Single units packed in protective folding boxes; 6 units per master carton. Pallet quantity 144 units. Net weight 1.9 kg per luminaire.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product details",
+      "blocks": [
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "Packaging information",
+            "body": "<p>Single units packed in protective folding boxes; 6 units per master carton. Carton GTIN 4099854560601. Pallet quantity 144 units. Net weight 1.9 kg per luminaire.</p>"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "Accessories (optional)",
+            "body": "<p>Surface mount brackets, suspension wire kits, through-wire connectors for continuous-row mounting, and motion/daylight sensor modules are available as add-ons.</p>"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "Documents & certificates",
+            "body": "<p>CE · CB · RoHS · SAA · BIS certified. Datasheet, IES/LDT photometric files, declaration of conformity and installation guide available for download.</p>"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "Photometric & lighting design files",
+            "body": "<p>Download .ies and .ldt photometric files for use in DIALux and Relux lighting design software, plus ready-made layout templates for common bay spacings.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

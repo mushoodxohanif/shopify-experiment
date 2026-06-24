@@ -1,0 +1,27 @@
+{% layout 'theme' %}
+
+<section class="section-pad crest-customer">
+  <div class="contact-form" style="max-width: 480px; margin: 0 auto;">
+    <h1 class="section-title" style="font-size: 32px;">{{ 'customers.activate_account.title' | t }}</h1>
+
+    {% form 'activate_customer_password' %}
+      {% if form.errors %}
+        <div class="lead" style="color: #e57373; margin-bottom: 16px;">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+
+      <label for="activate-password" style="display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+        {{ 'customers.activate_account.password' | t }}
+      </label>
+      <input class="f-in" type="password" name="customer[password]" id="activate-password" style="margin-bottom: 16px; border-radius: 8px;">
+
+      <label for="activate-password-confirm" style="display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+        {{ 'customers.activate_account.password_confirm' | t }}
+      </label>
+      <input class="f-in" type="password" name="customer[password_confirmation]" id="activate-password-confirm" style="margin-bottom: 24px; border-radius: 8px;">
+
+      <button type="submit" class="solid-btn">{{ 'customers.activate_account.submit' | t }}</button>
+    {% endform %}
+  </div>
+</section>

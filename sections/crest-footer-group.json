@@ -1,0 +1,13 @@
+{
+  "type": "footer",
+  "name": "t:crest.footer",
+  "sections": {
+    "footer": {
+      "type": "crest-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,176 @@
+<section class="applications section-pad">
+  <div class="apps-head">
+    <div class="kicker"><span class="pre">//</span> {{ section.settings.kicker }}</div>
+    <h2 class="section-title">
+      {{ section.settings.heading_prefix }}
+      <span class="hl">{{ section.settings.heading_highlight }}</span>{{ section.settings.heading_suffix }}
+    </h2>
+  </div>
+
+  <div class="apps-grid">
+    <div class="app-panel">
+      {%- for block in section.blocks -%}
+        <div
+          class="app-stage{% if forloop.first %} active{% endif %}"
+          data-app="{{ forloop.index0 }}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 1200
+              | image_tag: loading: 'lazy', alt: block.settings.title
+            }}
+          {%- else -%}
+            <img
+              src="{{ block.settings.default_image | asset_url }}"
+              alt="{{ block.settings.title | escape }}"
+              loading="lazy"
+              width="1200"
+              height="800"
+            >
+          {%- endif -%}
+          <div class="cap">
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.description }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="app-tabs" id="appTabs">
+      {%- for block in section.blocks -%}
+        <button
+          type="button"
+          class="app-tab{% if forloop.first %} active{% endif %}"
+          data-app="{{ forloop.index0 }}"
+        >
+          <span>{{ block.settings.tab_label | default: block.settings.title }}</span>
+          <span class="go">→</span>
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product applications",
+  "class": "crest-product-applications",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Where it works"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "CR-T8 Tri-Proof"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlight",
+      "default": "applications"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "application",
+      "name": "Application",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Production Halls"
+        },
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab label"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "The CR-T8 is the ideal solution for production halls where precise, glare-free lighting is crucial for process quality."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "default_image",
+          "label": "Default image asset filename",
+          "default": "crest-app-production-halls.jpg",
+          "info": "Used when no image is selected in the theme editor."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product applications",
+      "blocks": [
+        {
+          "type": "application",
+          "settings": {
+            "title": "Production Halls",
+            "tab_label": "Production Halls",
+            "description": "The CR-T8 is the ideal solution for production halls where precise, glare-free lighting is crucial for process quality. IP65 sealing and IK08 impact resistance guarantee reliability in the toughest industrial environments.",
+            "default_image": "crest-app-production-halls.jpg"
+          }
+        },
+        {
+          "type": "application",
+          "settings": {
+            "title": "High-bay Warehouses",
+            "tab_label": "High-bay Warehouses",
+            "description": "Continuous-row mounting and a wide 120° beam deliver uniform illumination across racking aisles — eliminating the dark zones common to legacy fluorescent layouts.",
+            "default_image": "crest-app-warehouses.jpg"
+          }
+        },
+        {
+          "type": "application",
+          "settings": {
+            "title": "Bottling & Beverage",
+            "tab_label": "Bottling & Beverage",
+            "description": "Sealed against washdown, humidity and condensation — proven across Pakistan's leading bottling plants, including the Lotte Akhtar Beverages retrofit.",
+            "default_image": "crest-app-bottling.jpg"
+          }
+        },
+        {
+          "type": "application",
+          "settings": {
+            "title": "Food Processing",
+            "tab_label": "Food Processing",
+            "description": "Hygiene-grade, flicker-free light with a smooth sealed body that resists dust and moisture ingress — built for cold and dry processing zones alike.",
+            "default_image": "crest-app-food-processing.jpg"
+          }
+        },
+        {
+          "type": "application",
+          "settings": {
+            "title": "Textile Mills",
+            "tab_label": "Textile Mills",
+            "description": "High-lux, low-glare output improves quality control on loom lines, while the 50,000-hour rating slashes the maintenance interruptions that plague spinning floors.",
+            "default_image": "crest-app-textile.jpg"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

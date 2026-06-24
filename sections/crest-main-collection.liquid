@@ -1,0 +1,79 @@
+<div class="crumb-bar">
+  <a href="{{ routes.root_url }}">{{ 'crest.product.breadcrumb_home' | t }}</a>
+  <span class="sep">/</span>
+  <a href="{{ routes.all_products_collection_url }}">{{ 'crest.product.breadcrumb_products' | t }}</a>
+  <span class="sep">/</span>
+  <span class="here">{{ collection.title }}</span>
+</div>
+
+<section class="section-pad crest-collection">
+  <div class="kicker">
+    <span class="pre">Crest</span>
+    {{ 'labels.collection' | t }}
+  </div>
+
+  <h1 class="section-title">{{ collection.title }}</h1>
+
+  {% if collection.description != blank %}
+    <div class="lead">{{ collection.description }}</div>
+  {% endif %}
+
+  {% paginate collection.products by section.settings.products_per_page %}
+    {% if collection.products.size == 0 %}
+      <p class="lead">{{ 'collection.empty' | t }}</p>
+    {% else %}
+      <div class="crest-product-grid">
+        {% for product in collection.products %}
+          {% assign alt_text = product.featured_image.alt | default: product.title %}
+          <a href="{{ product.url }}" class="rel-card">
+            <div class="vis">
+              {% if product.featured_image %}
+                {{
+                  product.featured_image
+                  | image_url: width: 800
+                  | image_tag: loading: 'lazy', alt: alt_text
+                }}
+              {% endif %}
+            </div>
+            <div class="body">
+              {% if product.type != blank %}
+                <div class="cat">{{ product.type }}</div>
+              {% endif %}
+              <h3>{{ product.title }}</h3>
+              {% if product.description != blank %}
+                <p class="desc">{{ product.description | strip_html | truncate: 120 }}</p>
+              {% endif %}
+              <div class="view">
+                {{ product.price | money }}
+                <span class="arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="crest-pagination" aria-label="Pagination">
+          {{ paginate | default_pagination }}
+        </nav>
+      {% endif %}
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24,
+      "label": "Products per page"
+    }
+  ]
+}
+{% endschema %}

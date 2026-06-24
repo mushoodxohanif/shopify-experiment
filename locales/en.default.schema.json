@@ -1,0 +1,36 @@
+{
+  "crest": {
+    "header": "Header",
+    "footer": "Footer",
+    "settings": {
+      "branding": {
+        "name": "Branding",
+        "logo": "Logo",
+        "accent_color": "Accent color",
+        "default_light_mode": "Default to light mode"
+      },
+      "navigation": {
+        "name": "Navigation",
+        "main_menu": "Main menu",
+        "status_label": "Status badge label",
+        "quote_url": "Quote CTA link",
+        "quote_label": "Quote CTA label"
+      },
+      "footer": {
+        "name": "Footer",
+        "description": "Brand description",
+        "badge": "Badge label",
+        "solutions_menu": "Solutions menu",
+        "company_menu": "Company menu",
+        "contact_location": "Contact location",
+        "contact_email": "Contact email",
+        "contact_phone": "Contact phone",
+        "tagline": "Footer tagline"
+      }
+    }
+  },
+  "labels": {
+    "menu": "Menu",
+    "collection": "Collection"
+  }
+}

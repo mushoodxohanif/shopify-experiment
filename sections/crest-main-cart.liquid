@@ -1,0 +1,65 @@
+<section class="section-pad crest-cart">
+  <h1 class="section-title">{{ 'cart.title' | t }}</h1>
+
+  {% if cart.item_count == 0 %}
+    <p class="lead">{{ 'cart.empty' | t }}</p>
+    <p class="crest-empty-actions">
+      <a href="{{ routes.all_products_collection_url }}" class="solid-btn">
+        {{ 'cart.continue_shopping' | t }}
+      </a>
+    </p>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post" class="crest-cart-form">
+      <table class="crest-cart-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'cart.product' | t }}</th>
+            <th scope="col">{{ 'cart.quantity' | t }}</th>
+            <th scope="col">{{ 'cart.subtotal' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr>
+              <td>
+                <a href="{{ item.url }}" class="crest-cart-product-link">
+                  {{ item.product.title }}
+                </a>
+                {% unless item.variant.title == 'Default Title' %}
+                  <div class="crest-cart-variant">{{ item.variant.title }}</div>
+                {% endunless %}
+                <a href="{{ item.url_to_remove }}" class="crest-cart-remove">
+                  {{ 'cart.remove' | t }}
+                </a>
+              </td>
+              <td>
+                <input
+                  class="f-in crest-cart-qty"
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  aria-label="{{ 'cart.quantity' | t }}: {{ item.product.title }}"
+                >
+              </td>
+              <td>{{ item.line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="crest-cart-footer">
+        <button type="submit" name="update" class="ghost-btn">{{ 'cart.update' | t }}</button>
+        <div class="crest-cart-total">{{ cart.total_price | money }}</div>
+        <button type="submit" name="checkout" class="solid-btn">{{ 'cart.checkout' | t }}</button>
+      </div>
+    </form>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,362 @@
+{%- liquid
+  assign selected_variant = product.selected_or_first_available_variant
+  assign eyebrow = section.settings.eyebrow
+  if eyebrow == blank
+    if product.type != blank
+      assign eyebrow = product.type
+    else
+      assign eyebrow = 'crest.product.hero_eyebrow_default' | t
+    endif
+  endif
+
+  assign efficacy = product.metafields.custom.efficacy.value | default: section.settings.default_efficacy
+  assign lifespan = product.metafields.custom.lifespan.value | default: section.settings.default_lifespan
+  assign ip_rating = product.metafields.custom.ip_rating.value | default: section.settings.default_ip_rating
+  assign series_label = product.metafields.custom.series_label.value | default: section.settings.series_label
+  assign series_tagline = product.metafields.custom.series_tagline.value | default: section.settings.series_tagline
+  assign carton_qty = product.metafields.custom.carton_quantity.value | default: section.settings.carton_quantity
+  assign use_media_gallery = false
+  if product.media.size > 0
+    assign use_media_gallery = true
+  endif
+-%}
+
+<section class="hero-prod" id="crest-product-hero-{{ section.id }}">
+  <div class="hero-prod-grid">
+    <div class="gallery"{% if use_media_gallery %} data-product-media="true"{% endif %}>
+      <div class="thumb-rail" id="thumbRail"{% if use_media_gallery %} data-use-media="true"{% endif %}>
+        {%- if use_media_gallery -%}
+          {%- for media in product.media -%}
+            <button
+              type="button"
+              class="thumb{% if forloop.first %} active{% endif %}"
+              data-media-index="{{ forloop.index0 }}"
+              aria-label="{{ media.alt | default: product.title | escape }}"
+            >
+              {%- if media.media_type == 'image' -%}
+                {{
+                  media.preview_image
+                  | image_url: width: 168
+                  | image_tag: loading: 'lazy', alt: media.alt | default: product.title
+                }}
+              {%- else -%}
+                {{ media.preview_image | image_url: width: 168 | image_tag: loading: 'lazy', alt: media.alt }}
+              {%- endif -%}
+            </button>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <div class="gallery-main">
+        <span class="corner-id">// {{ selected_variant.sku | default: product.handle | upcase }}</span>
+        <div class="scan-line" aria-hidden="true"></div>
+
+        {%- if use_media_gallery -%}
+          {%- for media in product.media -%}
+            <div class="gallery-stage{% if forloop.first %} active{% endif %}" data-stage="{{ forloop.index0 }}">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- liquid
+                    assign media_loading = 'lazy'
+                    if forloop.first
+                      assign media_loading = 'eager'
+                    endif
+                  -%}
+                  {{
+                    media
+                    | image_url: width: 1200
+                    | image_tag: loading: media_loading, alt: media.alt | default: product.title
+                  }}
+                {%- when 'video' -%}
+                  {{ media | video_tag: image_size: '1200x', controls: true }}
+                {%- when 'external_video' -%}
+                  {{ media | external_video_tag }}
+                {%- when 'model' -%}
+                  {{ media | model_viewer_tag }}
+                {%- else -%}
+                  {{ media.preview_image | image_url: width: 1200 | image_tag: loading: forloop.first, alt: media.alt }}
+              {%- endcase -%}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          <div class="gallery-stage active" data-stage="0"></div>
+          <div class="gallery-stage" data-stage="1"></div>
+          <div class="gallery-stage" data-stage="2"></div>
+          <div class="gallery-stage" data-stage="3"></div>
+        {%- endif -%}
+
+        <div class="value-tag">
+          <span class="l1">{{ series_label }}</span>
+          <span class="l2">{{ series_tagline }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel">
+      <div class="info-eyebrow">{{ eyebrow }}</div>
+      <h1 class="info-title">{{ product.title }}</h1>
+
+      <div class="badge-row">
+        {%- if ip_rating != blank -%}
+          <span class="prod-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V6z"></path></svg>
+            {{ ip_rating }}
+          </span>
+        {%- endif -%}
+        {%- if efficacy != blank -%}
+          <span class="prod-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"></path></svg>
+            {{ efficacy }} lm/W
+          </span>
+        {%- endif -%}
+        {%- if lifespan != blank -%}
+          <span class="prod-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            {{ lifespan }}
+          </span>
+        {%- endif -%}
+        <button type="button" class="share-link" data-share-product>
+          {{ 'crest.product.share' | t }}
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v8h16v-8M12 2v14M7 7l5-5 5 5"></path></svg>
+        </button>
+      </div>
+
+      {% form 'product', product, id: 'crest-product-form', class: 'crest-product-form' %}
+        <div class="field-label">{{ 'crest.product.version_label' | t }}</div>
+
+        {%- if product.variants.size > 1 -%}
+          <select
+            name="id"
+            class="version-select"
+            id="crest-variant-select"
+            data-variant-select
+            aria-label="{{ 'crest.product.version_label' | t }}"
+          >
+            {%- for variant in product.variants -%}
+              {%- liquid
+                assign variant_flux = variant.metafields.custom.luminous_flux.value | default: product.metafields.custom.luminous_flux.value
+                assign variant_cct = variant.metafields.custom.cct.value | default: product.metafields.custom.cct.value
+                assign variant_label = variant.sku | default: variant.title
+                if variant_flux != blank
+                  assign variant_label = variant_label | append: ' · ' | append: variant_flux | append: ' lm'
+                endif
+                if variant_cct != blank
+                  assign variant_label = variant_label | append: ' · ' | append: variant_cct | append: 'K'
+                endif
+              -%}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == selected_variant %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+                data-price="{{ variant.price }}"
+                data-barcode="{{ variant.barcode | escape }}"
+                data-sku="{{ variant.sku | escape }}"
+              >
+                {{ variant_label }}
+              </option>
+            {%- endfor -%}
+          </select>
+        {%- else -%}
+          <input type="hidden" name="id" value="{{ selected_variant.id }}">
+          <div class="version-select" aria-hidden="true">
+            <span>{{ selected_variant.sku | default: selected_variant.title }}</span>
+          </div>
+        {%- endif -%}
+
+        <div class="gtin-bar" data-gtin-bar>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 5v14M11 5v14M15 5v14M19 5v14"></path></svg>
+          <span><strong>{{ 'crest.product.gtin_label' | t }}</strong> <span data-variant-barcode>{{ selected_variant.barcode | default: '—' }}</span></span>
+          {%- if carton_qty != blank -%}
+            <span>·</span>
+            <span>{{ 'crest.product.carton_label' | t: quantity: carton_qty }}</span>
+          {%- endif -%}
+        </div>
+
+        <p class="crest-product-price" data-product-price style="font-size: 24px; font-weight: 600; margin: 20px 0 16px;">
+          {{ selected_variant.price | money }}
+        </p>
+
+        <div class="action-stack">
+          <div class="row2">
+            {%- if section.settings.datasheet_url != blank -%}
+              <a href="{{ section.settings.datasheet_url }}" class="line-btn" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+                {{ 'crest.product.datasheet' | t }}
+              </a>
+            {%- endif -%}
+            <button type="submit" name="add" class="solid-btn"{% unless product.available %} disabled{% endunless %}>
+              {{ 'crest.product.add_to_cart' | t }}
+            </button>
+          </div>
+          <a href="#contact" class="solid-btn contact-cta">{{ 'crest.product.contact_sales' | t }} <span class="arrow">→</span></a>
+        </div>
+      {% endform %}
+
+      {%- if section.settings.warranty_url != blank -%}
+        <a href="{{ section.settings.warranty_url }}" class="warranty-bar">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </span>
+          <span class="txt">{{ section.settings.warranty_text }}</span>
+          <span class="go">→</span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.tool_title != blank -%}
+        <div class="tools-label">{{ 'crest.product.tools_label' | t }}</div>
+        <a href="{{ section.settings.tool_url | default: '#' }}" class="tool-card">
+          <span class="ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M8 6h8M8 10h8M8 14h4"></path></svg>
+          </span>
+          <span class="body">
+            <span class="t1">{{ section.settings.tool_title }}</span>
+            {%- if section.settings.tool_subtitle != blank -%}
+              <span class="t2">{{ section.settings.tool_subtitle }}</span>
+            {%- endif -%}
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .crest-product-form select.version-select {
+    width: 100%;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .crest-product-price {
+    color: var(--text);
+  }
+{% endstylesheet %}
+
+{% style %}
+  #crest-product-hero-{{ section.id }} .gallery-stage img,
+  #crest-product-hero-{{ section.id }} .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+{% endstyle %}
+
+<script>
+  (function () {
+    const root = document.getElementById('crest-product-hero-{{ section.id }}');
+    if (!root) return;
+
+    const select = root.querySelector('[data-variant-select]');
+    const priceEl = root.querySelector('[data-product-price]');
+    const barcodeEl = root.querySelector('[data-variant-barcode]');
+    const moneyFormat = {{ shop.money_format | json }};
+
+    function formatMoney(cents) {
+      if (window.Shopify && typeof Shopify.formatMoney === 'function') {
+        return Shopify.formatMoney(cents, moneyFormat);
+      }
+      return (cents / 100).toFixed(2);
+    }
+
+    select && select.addEventListener('change', function () {
+      const option = this.selectedOptions[0];
+      if (!option) return;
+      if (priceEl) priceEl.textContent = formatMoney(Number(option.dataset.price));
+      if (barcodeEl) barcodeEl.textContent = option.dataset.barcode || '—';
+    });
+
+    const shareBtn = root.querySelector('[data-share-product]');
+    shareBtn && shareBtn.addEventListener('click', async function () {
+      const url = window.location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title: {{ product.title | json }}, url }); } catch (e) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product hero",
+  "class": "crest-product-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "text",
+      "id": "default_efficacy",
+      "label": "Default efficacy (lm/W)",
+      "default": "160"
+    },
+    {
+      "type": "text",
+      "id": "default_lifespan",
+      "label": "Default lifespan",
+      "default": "50,000h"
+    },
+    {
+      "type": "text",
+      "id": "default_ip_rating",
+      "label": "Default IP rating",
+      "default": "IP65"
+    },
+    {
+      "type": "text",
+      "id": "series_label",
+      "label": "Series tag label",
+      "default": "Crest Class"
+    },
+    {
+      "type": "text",
+      "id": "series_tagline",
+      "label": "Series tagline",
+      "default": "PRO SERIES"
+    },
+    {
+      "type": "text",
+      "id": "carton_quantity",
+      "label": "Carton quantity",
+      "default": "6"
+    },
+    {
+      "type": "url",
+      "id": "datasheet_url",
+      "label": "Datasheet URL"
+    },
+    {
+      "type": "url",
+      "id": "warranty_url",
+      "label": "Warranty page URL"
+    },
+    {
+      "type": "text",
+      "id": "warranty_text",
+      "label": "Warranty bar text",
+      "default": "Our warranty conditions — up to 10 years"
+    },
+    {
+      "type": "text",
+      "id": "tool_title",
+      "label": "Tool card title",
+      "default": "Fast Light Calculation Tool"
+    },
+    {
+      "type": "text",
+      "id": "tool_subtitle",
+      "label": "Tool card subtitle",
+      "default": "The fast way to plan lighting projects"
+    },
+    {
+      "type": "url",
+      "id": "tool_url",
+      "label": "Tool card URL"
+    }
+  ]
+}
+{% endschema %}

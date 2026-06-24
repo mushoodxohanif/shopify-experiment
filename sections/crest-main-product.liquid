@@ -1,0 +1,97 @@
+<section class="section-pad crest-product-placeholder">
+  <div class="kicker">
+    <span class="pre">Crest</span>
+    {{ product.type | default: 'Product' }}
+  </div>
+
+  <h1 class="section-title">{{ product.title }}</h1>
+
+  {% if section.settings.show_placeholder_notice %}
+    <p class="lead">{{ 'crest.product.placeholder_body' | t }}</p>
+  {% endif %}
+
+  <div class="hero-prod-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px;">
+    <div class="gallery">
+      {% if product.media.size > 0 %}
+        {% assign alt_text = product.featured_media.alt | default: product.title %}
+        <div class="gallery-main">
+          {{
+            product.featured_media
+            | image_url: width: 1200
+            | image_tag: loading: 'eager', alt: alt_text
+          }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="info-panel contact-form">
+      <p style="font-size: 24px; font-weight: 600; margin-bottom: 16px;">
+        {{ product.price | money }}
+      </p>
+
+      {% form 'product', product %}
+        {% if product.variants.size > 1 %}
+          <label for="variant-select" style="display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+            Variant
+          </label>
+          <select id="variant-select" name="id" class="version-select" style="width: 100%; margin-bottom: 16px;">
+            {% for variant in product.variants %}
+              <option
+                value="{{ variant.id }}"
+                {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+                {{ variant.title }} — {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        {% endif %}
+
+        <button type="submit" name="add" class="solid-btn" {% unless product.available %}disabled{% endunless %}>
+          Add to cart
+        </button>
+      {% endform %}
+
+      {% if product.description != blank %}
+        <div class="lead rte" style="margin-top: 24px;">
+          {{ product.description }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  @media (max-width: 1100px) {
+    .crest-product-placeholder .hero-prod-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .crest-product-placeholder .gallery-main img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-lg);
+  }
+
+  .crest-product-placeholder .rte a {
+    color: var(--green);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product (placeholder)",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_placeholder_notice",
+      "label": "Show placeholder notice",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

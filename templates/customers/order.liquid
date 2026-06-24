@@ -1,0 +1,39 @@
+{% layout 'theme' %}
+
+<section class="section-pad crest-customer">
+  <p class="lead" style="margin-bottom: 16px;">
+    <a href="{{ routes.account_url }}" style="color: var(--green);">{{ 'customers.order.back' | t }}</a>
+  </p>
+
+  <h1 class="section-title">{{ 'customers.order.title' | t: name: order.name }}</h1>
+
+  <div class="contact-form" style="margin-top: 24px;">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th scope="col" style="text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line);">Product</th>
+          <th scope="col" style="text-align: right; padding: 12px 0; border-bottom: 1px solid var(--line);">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for line_item in order.line_items %}
+          <tr>
+            <td style="padding: 12px 0; border-bottom: 1px solid var(--line);">
+              {{ line_item.title }}
+              {% if line_item.quantity > 1 %} × {{ line_item.quantity }}{% endif %}
+            </td>
+            <td style="padding: 12px 0; border-bottom: 1px solid var(--line); text-align: right;">
+              {{ line_item.line_price | money }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td style="padding: 16px 0; font-weight: 600;">Total</td>
+          <td style="padding: 16px 0; text-align: right; font-weight: 600;">{{ order.total_price | money }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>

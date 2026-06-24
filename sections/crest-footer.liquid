@@ -1,0 +1,132 @@
+<footer class="crest-footer">
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="ft-mark">
+          {% if settings.logo != blank %}
+            {{ settings.logo | image_url: width: 280 | image_tag: alt: shop.name }}
+          {% else %}
+            <img
+              src="{{ 'crest-logo.png' | asset_url }}"
+              alt="{{ shop.name }}"
+              width="140"
+              height="36"
+              loading="lazy"
+            >
+          {% endif %}
+        </div>
+        <p class="ft-desc">
+          {{ section.settings.description | default: settings.footer_description }}
+        </p>
+        {% assign badge = section.settings.badge | default: settings.footer_badge %}
+        {% if badge != blank %}
+          <div class="ft-badge">{{ badge }}</div>
+        {% endif %}
+      </div>
+
+      {% assign solutions_menu = section.settings.solutions_menu | default: settings.footer_solutions_menu %}
+      {% if solutions_menu != blank and linklists[solutions_menu] != blank %}
+        <div class="ft-col">
+          <h4>{{ 'crest.footer.solutions' | t }}</h4>
+          <ul>
+            {% for link in linklists[solutions_menu].links %}
+              <li>{{ link.title | link_to: link.url }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% assign company_menu = section.settings.company_menu | default: settings.footer_company_menu %}
+      {% if company_menu != blank and linklists[company_menu] != blank %}
+        <div class="ft-col">
+          <h4>{{ 'crest.footer.company' | t }}</h4>
+          <ul>
+            {% for link in linklists[company_menu].links %}
+              <li>{{ link.title | link_to: link.url }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      {% liquid
+        assign contact_location = section.settings.contact_location | default: settings.footer_contact_location
+        assign contact_email = section.settings.contact_email | default: settings.footer_contact_email
+        assign contact_phone = section.settings.contact_phone | default: settings.footer_contact_phone
+      %}
+      {% if contact_location != blank or contact_email != blank or contact_phone != blank %}
+        <div class="ft-col">
+          <h4>{{ 'crest.footer.contact' | t }}</h4>
+          <ul>
+            {% if contact_location != blank %}
+              <li><span>{{ contact_location }}</span></li>
+            {% endif %}
+            {% if contact_email != blank %}
+              <li><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></li>
+            {% endif %}
+            {% if contact_phone != blank %}
+              <li><a href="tel:{{ contact_phone | replace: ' ', '' }}">{{ contact_phone }}</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="ft-bottom">
+      <span>
+        {{ 'crest.footer.copyright' | t: year: 'now' | date: '%Y', shop_name: shop.name }}
+      </span>
+      {% assign tagline = section.settings.tagline | default: settings.footer_tagline %}
+      {% if tagline != blank %}
+        <span>{{ tagline }}</span>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:crest.footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Brand description"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge label"
+    },
+    {
+      "type": "link_list",
+      "id": "solutions_menu",
+      "label": "Solutions menu"
+    },
+    {
+      "type": "link_list",
+      "id": "company_menu",
+      "label": "Company menu"
+    },
+    {
+      "type": "text",
+      "id": "contact_location",
+      "label": "Contact location"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Contact phone"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Footer tagline"
+    }
+  ]
+}
+{% endschema %}

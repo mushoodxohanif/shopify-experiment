@@ -1,0 +1,111 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Crest",
+    "theme_version": "1.0.0",
+    "theme_author": "Crest LED",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "t:crest.settings.branding.name",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "t:crest.settings.branding.logo"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "t:crest.settings.branding.accent_color",
+        "default": "#a8d44f"
+      },
+      {
+        "type": "checkbox",
+        "id": "default_light_mode",
+        "label": "t:crest.settings.branding.default_light_mode",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "t:crest.settings.navigation.name",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "main_menu",
+        "label": "t:crest.settings.navigation.main_menu",
+        "default": "main-menu"
+      },
+      {
+        "type": "text",
+        "id": "status_label",
+        "label": "t:crest.settings.navigation.status_label",
+        "default": "30 yrs · live"
+      },
+      {
+        "type": "url",
+        "id": "quote_url",
+        "label": "t:crest.settings.navigation.quote_url"
+      },
+      {
+        "type": "text",
+        "id": "quote_label",
+        "label": "t:crest.settings.navigation.quote_label",
+        "default": "Get a quote"
+      }
+    ]
+  },
+  {
+    "name": "t:crest.settings.footer.name",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "footer_description",
+        "label": "t:crest.settings.footer.description",
+        "default": "Reliable, innovative LED lighting technologies for Pakistan's industrial sector. Three decades of trusted partnerships across the globe."
+      },
+      {
+        "type": "text",
+        "id": "footer_badge",
+        "label": "t:crest.settings.footer.badge",
+        "default": "EST. 1996 · 30 YEARS LIVE"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_solutions_menu",
+        "label": "t:crest.settings.footer.solutions_menu"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_company_menu",
+        "label": "t:crest.settings.footer.company_menu"
+      },
+      {
+        "type": "text",
+        "id": "footer_contact_location",
+        "label": "t:crest.settings.footer.contact_location",
+        "default": "Lahore, Pakistan"
+      },
+      {
+        "type": "text",
+        "id": "footer_contact_email",
+        "label": "t:crest.settings.footer.contact_email",
+        "default": "info@crestled.pk"
+      },
+      {
+        "type": "text",
+        "id": "footer_contact_phone",
+        "label": "t:crest.settings.footer.contact_phone",
+        "default": "+92 300 000 0000"
+      },
+      {
+        "type": "text",
+        "id": "footer_tagline",
+        "label": "t:crest.settings.footer.tagline",
+        "default": "30 yrs of trusted partnerships"
+      }
+    ]
+  }
+]

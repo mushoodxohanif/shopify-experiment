@@ -1,0 +1,179 @@
+{%- liquid
+  assign compare_collection = section.settings.collection
+  if compare_collection != blank
+    assign compare_products = compare_collection.products
+  else
+    assign compare_products = collections.all.products
+  endif
+-%}
+
+<section class="compare section-pad" id="compare">
+  <div class="cmp-head">
+    <div>
+      <div class="kicker"><span class="pre">//</span> {{ 'crest.product.compare_kicker' | t }}</div>
+      <h2 class="section-title">
+        {{ section.settings.heading_prefix }}
+        <span class="hl">{{ section.settings.heading_highlight }}</span>{{ section.settings.heading_suffix }}
+      </h2>
+      <p class="lead">{{ section.settings.lead }}</p>
+    </div>
+  </div>
+
+  <div class="cmp-toolbar">
+    <div class="cmp-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <input type="search" id="cmpSearch" placeholder="{{ 'crest.product.compare_search_placeholder' | t }}" autocomplete="off">
+    </div>
+    <div class="cmp-toggle on" id="cmpToggle">
+      <span class="cmp-switch"></span>
+      <span>{{ 'crest.product.compare_toggle' | t }}</span>
+    </div>
+    <button type="button" class="cmp-filter-btn" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"></path></svg>
+      {{ 'crest.product.compare_filters' | t }}
+    </button>
+  </div>
+
+  <div class="cmp-list" id="cmpList"></div>
+</section>
+
+<div class="cmp-tray" id="cmpTray">
+  <span class="tray-label">
+    {{ 'crest.product.compare_tray_label' | t }}
+    <span class="n" id="trayCount">0</span>/{{ section.settings.max_compare }}
+  </span>
+  <div class="cmp-tray-slots" id="traySlots"></div>
+  <div class="tray-actions">
+    <button type="button" class="clear-btn" id="trayClear">{{ 'crest.product.compare_clear' | t }}</button>
+    <button type="button" class="solid-btn" id="trayCompare">
+      {{ 'crest.product.compare_now' | t }}
+      <span class="arrow">→</span>
+    </button>
+  </div>
+</div>
+
+<div class="cmp-modal" id="cmpModal" role="dialog" aria-modal="true" aria-labelledby="cmpModalTitle">
+  <div class="cmp-modal-scrim" data-close></div>
+  <div class="cmp-modal-inner">
+    <div class="cmp-modal-head">
+      <h3 id="cmpModalTitle">
+        {{ section.settings.modal_heading_prefix }}
+        <span class="hl">{{ section.settings.modal_heading_highlight }}</span>
+      </h3>
+      <button type="button" class="cmp-modal-close" data-close aria-label="{{ 'crest.product.compare_close' | t }}">✕</button>
+    </div>
+    <div class="cmp-modal-body" id="cmpModalBody"></div>
+  </div>
+</div>
+
+<script>
+  window.CREST_COMPARE_PRODUCTS = [
+    {%- for item in compare_products limit: section.settings.product_limit -%}
+      {%- liquid
+        assign item_variant = item.selected_or_first_available_variant
+        assign item_svg = item.metafields.custom.svg_icon.value | default: 'triproof'
+        assign item_efficacy = item.metafields.custom.efficacy.value | default: 0 | plus: 0
+        assign item_flux = item.metafields.custom.luminous_flux.value | default: 0 | remove: ',' | remove: ' lm' | plus: 0
+        assign item_cct = item.metafields.custom.cct.value | default: 0 | remove: ' K' | remove: 'K' | plus: 0
+        assign item_watt = item.metafields.custom.wattage.value | default: 0 | remove: ' W' | remove: 'W' | plus: 0
+        assign item_ip = item.metafields.custom.ip_rating.value | default: ''
+        assign item_life = item.metafields.custom.lifespan.value | default: 0 | remove: ',' | remove: ' h' | remove: 'h' | plus: 0
+        assign item_desc = item.description | strip_html | truncate: 280
+        if item_desc == blank
+          assign item_desc = item.title
+        endif
+      -%}
+      {
+        "id": {{ item.handle | json }},
+        "svg": {{ item_svg | json }},
+        "name": {{ item.title | json }},
+        "sku": {{ item_variant.sku | default: item.handle | json }},
+        "code": {{ item_variant.barcode | default: '' | json }},
+        "desc": {{ item_desc | json }},
+        "url": {{ item.url | json }},
+        "specs": {
+          "efficacy": {{ item_efficacy }},
+          "flux": {{ item_flux }},
+          "cct": {{ item_cct }},
+          "watt": {{ item_watt }},
+          "ip": {{ item_ip | json }},
+          "life": {{ item_life }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ];
+  window.CREST_COMPARE_MAX = {{ section.settings.max_compare }};
+</script>
+
+{% schema %}
+{
+  "name": "Product comparison",
+  "class": "crest-product-comparison",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Comparison product collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Maximum products to load",
+      "min": 4,
+      "max": 50,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "max_compare",
+      "label": "Maximum products in tray",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Build your"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlight",
+      "default": "shortlist"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "."
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Lead text",
+      "default": "Tick any products to add them to the comparison tray, then view them side-by-side. Search and expand rows to inspect full specs."
+    },
+    {
+      "type": "text",
+      "id": "modal_heading_prefix",
+      "label": "Modal heading prefix",
+      "default": "Side-by-side"
+    },
+    {
+      "type": "text",
+      "id": "modal_heading_highlight",
+      "label": "Modal heading highlight",
+      "default": "comparison"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product comparison"
+    }
+  ]
+}
+{% endschema %}

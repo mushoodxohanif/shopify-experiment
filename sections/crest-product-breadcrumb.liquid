@@ -1,0 +1,67 @@
+{%- liquid
+  assign category_collection = product.collections.first
+  assign category_label = section.settings.category_label
+  if category_label == blank
+    if category_collection != blank
+      assign category_label = category_collection.title
+    elsif product.type != blank
+      assign category_label = product.type
+    else
+      assign category_label = 'crest.product.breadcrumb_category_default' | t
+    endif
+  endif
+
+  assign products_link = section.settings.products_link
+  if products_link == blank
+    if category_collection != blank
+      assign products_link = category_collection.url
+    else
+      assign products_link = routes.all_products_collection_url
+    endif
+  endif
+-%}
+
+<div class="crumb-bar">
+  <a href="{{ routes.root_url }}">{{ 'crest.product.breadcrumb_home' | t }}</a>
+  <span class="sep">/</span>
+  <a href="{{ products_link }}">{{ section.settings.products_label | default: 'crest.product.breadcrumb_products' | t }}</a>
+  <span class="sep">/</span>
+  {%- if category_collection != blank and section.settings.category_link != blank -%}
+    <a href="{{ section.settings.category_link }}">{{ category_label }}</a>
+  {%- elsif category_collection != blank -%}
+    <a href="{{ category_collection.url }}">{{ category_label }}</a>
+  {%- else -%}
+    <a href="#">{{ category_label }}</a>
+  {%- endif -%}
+  <span class="sep">/</span>
+  <span class="here">{{ product.title }}</span>
+</div>
+
+{% schema %}
+{
+  "name": "Product breadcrumb",
+  "class": "crest-product-breadcrumb",
+  "settings": [
+    {
+      "type": "text",
+      "id": "products_label",
+      "label": "Products link label"
+    },
+    {
+      "type": "url",
+      "id": "products_link",
+      "label": "Products link URL"
+    },
+    {
+      "type": "text",
+      "id": "category_label",
+      "label": "Category label override"
+    },
+    {
+      "type": "url",
+      "id": "category_link",
+      "label": "Category link URL override"
+    }
+  ]
+}
+{% endschema %}

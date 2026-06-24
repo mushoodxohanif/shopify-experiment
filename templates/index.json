@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "crest-main-index",
+      "settings": {
+        "cta_link": "/collections/all",
+        "products_to_show": 6
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

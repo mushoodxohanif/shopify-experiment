@@ -1,0 +1,130 @@
+{%- liquid
+  assign related_collection = section.settings.collection
+  if related_collection == blank and product.collections.first != blank
+    assign related_collection = product.collections.first
+  endif
+-%}
+
+<section class="related section-pad">
+  <div class="related-head">
+    <div class="kicker"><span class="pre">//</span> {{ section.settings.kicker }}</div>
+    <h2 class="section-title">
+      {{ section.settings.heading_prefix }}
+      <span class="hl">{{ section.settings.heading_highlight }}</span>{{ section.settings.heading_suffix }}
+    </h2>
+  </div>
+
+  <div class="rel-rail-wrap">
+    <div class="rel-rail" id="relRail" data-has-cards="true">
+      {%- if related_collection != blank -%}
+        {%- assign related_count = 0 -%}
+        {%- for item in related_collection.products -%}
+          {%- if item.id == product.id -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- if related_count >= section.settings.product_limit -%}
+            {%- break -%}
+          {%- endif -%}
+          {%- assign related_count = related_count | plus: 1 -%}
+          {%- liquid
+            assign item_svg = item.metafields.custom.svg_icon.value
+            assign item_desc = item.description | strip_html | truncate: 120
+            if item_desc == blank
+              assign item_desc = section.settings.default_card_description
+            endif
+          -%}
+          <a href="{{ item.url }}" class="rel-card">
+            <div class="vis">
+              {%- if item.featured_image -%}
+                {{
+                  item.featured_image
+                  | image_url: width: 800
+                  | image_tag: loading: 'lazy', alt: item.featured_image.alt | default: item.title
+                }}
+              {%- elsif item_svg != blank -%}
+                <span data-svg-render="{{ item_svg }}"></span>
+              {%- endif -%}
+            </div>
+            <div class="body">
+              {%- if item.type != blank -%}
+                <div class="cat">{{ item.type }}</div>
+              {%- endif -%}
+              <h3>{{ item.title }}</h3>
+              {%- if item_desc != blank -%}
+                <div class="desc">{{ item_desc }}</div>
+              {%- endif -%}
+              <div class="view">
+                {{ 'crest.product.view_product' | t }}
+                <span class="arrow">→</span>
+              </div>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="rel-nav">
+    <button type="button" class="rel-nav-btn" data-rel="prev" aria-label="{{ 'crest.product.related_prev' | t }}">←</button>
+    <button type="button" class="rel-nav-btn" data-rel="next" aria-label="{{ 'crest.product.related_next' | t }}">→</button>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "class": "crest-product-related",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Related products collection",
+      "info": "Defaults to the product's first collection when empty."
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Maximum products",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "You may also need"
+    },
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "Discover"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlight",
+      "default": "related products"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "."
+    },
+    {
+      "type": "text",
+      "id": "default_card_description",
+      "label": "Default card description",
+      "default": "Explore compatible Crest luminaires for your installation."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related products"
+    }
+  ]
+}
+{% endschema %}

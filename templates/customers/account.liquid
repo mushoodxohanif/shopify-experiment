@@ -1,0 +1,32 @@
+{% layout 'theme' %}
+
+<section class="section-pad crest-customer">
+  <h1 class="section-title">{{ 'customers.account.title' | t }}</h1>
+
+  <p class="lead" style="margin-bottom: 24px;">
+    <a href="{{ routes.account_logout_url }}" style="color: var(--green);">{{ 'customers.account.logout' | t }}</a>
+  </p>
+
+  <div class="contact-form" style="margin-bottom: 32px;">
+    <h2 style="font-size: 20px; margin-bottom: 16px;">{{ 'customers.account.orders' | t }}</h2>
+
+    {% if customer.orders.size == 0 %}
+      <p class="lead">No orders yet.</p>
+    {% else %}
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        {% for order in customer.orders %}
+          <li style="padding: 12px 0; border-bottom: 1px solid var(--line);">
+            <a href="{{ order.customer_url }}" style="color: var(--text); text-decoration: none; font-weight: 600;">
+              {{ order.name }}
+            </a>
+            <span style="color: var(--muted); margin-left: 8px;">{{ order.created_at | date: format: 'date' }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <p>
+    <a href="{{ routes.account_addresses_url }}" class="ghost-btn">{{ 'customers.account.view_addresses' | t }}</a>
+  </p>
+</section>

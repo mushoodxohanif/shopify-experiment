@@ -1,0 +1,27 @@
+<div class="crumb-bar">
+  <a href="{{ routes.root_url }}">{{ 'page.breadcrumb_home' | t }}</a>
+  <span class="sep">/</span>
+  <span class="here">{{ page.title }}</span>
+</div>
+
+<section class="section-pad crest-page">
+  <div class="kicker">
+    <span class="pre">Crest</span>
+    {{ page.title }}
+  </div>
+
+  <h1 class="section-title">{{ page.title }}</h1>
+
+  {% if page.content != blank %}
+    <div class="lead rte">
+      {{ page.content }}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

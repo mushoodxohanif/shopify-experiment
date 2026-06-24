@@ -1,0 +1,188 @@
+{%- liquid
+  assign case_image = section.settings.image
+  assign case_url = section.settings.case_study_url
+  if case_url == blank and section.settings.case_study_page != blank
+    assign case_url = section.settings.case_study_page.url
+  endif
+-%}
+
+<section class="results section-pad">
+  <div class="results-head">
+    <h2>
+      {{ section.settings.heading_prefix }}
+      <span class="hl">{{ section.settings.heading_highlight }}</span>{{ section.settings.heading_suffix }}
+    </h2>
+  </div>
+
+  <div class="results-card">
+    <div class="results-photo">
+      {%- if case_image != blank -%}
+        {{
+          case_image
+          | image_url: width: 1200
+          | image_tag: loading: 'lazy', alt: section.settings.client_name
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'crest-results-lotte-akhtar.jpg' | asset_url }}"
+          alt="{{ section.settings.client_name | escape }}"
+          loading="lazy"
+          width="1200"
+          height="800"
+        >
+      {%- endif -%}
+      <span class="results-client">{{ section.settings.featured_label }}</span>
+      <div class="badge">
+        <div class="core">
+          <div class="lbl">{{ section.settings.badge_text | newline_to_br }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-data">
+      <div class="rd-eyebrow">
+        <span class="rd-tag">{{ section.settings.client_name }}</span>
+        <span class="rd-meta">{{ section.settings.client_meta }}</span>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="rd-stat" {{ block.shopify_attributes }}>
+            <div class="big">{{ block.settings.value }}</div>
+            <div class="lbl">{{ block.settings.label }}</div>
+          </div>
+          {%- unless forloop.last -%}
+            <div class="rd-divider"></div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if case_url != blank -%}
+        <a href="{{ case_url }}" class="solid-btn">
+          {{ section.settings.cta_label }}
+          <span class="arrow">→</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product results",
+  "class": "crest-product-results",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading_prefix",
+      "label": "Heading prefix",
+      "default": "See the CR-T8 Tri-Proof at work at"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlight",
+      "default": "Lotte Akhtar Beverages"
+    },
+    {
+      "type": "text",
+      "id": "heading_suffix",
+      "label": "Heading suffix",
+      "default": "."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Case study image"
+    },
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Featured label",
+      "default": "// Featured case study"
+    },
+    {
+      "type": "textarea",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Verified\n2024"
+    },
+    {
+      "type": "text",
+      "id": "client_name",
+      "label": "Client name",
+      "default": "Lotte Akhtar Beverages"
+    },
+    {
+      "type": "text",
+      "id": "client_meta",
+      "label": "Client meta",
+      "default": "Pepsi bottler · Lahore · 150 × CR-T8-T60W-TPS"
+    },
+    {
+      "type": "page",
+      "id": "case_study_page",
+      "label": "Case study page"
+    },
+    {
+      "type": "url",
+      "id": "case_study_url",
+      "label": "Case study URL override"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "See the full case study"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Result stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "50%"
+        },
+        {
+          "type": "textarea",
+          "id": "label",
+          "label": "Label",
+          "default": "Energy consumption reduced vs. the legacy 120W fluorescent system"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product results",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "50%",
+            "label": "Energy consumption reduced vs. the legacy 120W fluorescent system"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "7M+ PKR",
+            "label": "Saved per year in electricity for lighting — payback in 18 months"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "80%",
+            "label": "Brightness improvement on the production floor (150 → 280 Lux)"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

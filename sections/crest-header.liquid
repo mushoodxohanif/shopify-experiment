@@ -1,0 +1,163 @@
+<nav class="crest-header" role="navigation" aria-label="Main navigation">
+  <a href="{{ routes.root_url }}" class="logo-block">
+    {% if settings.logo != blank %}
+      {{ settings.logo | image_url: width: 240 | image_tag: alt: shop.name, loading: 'eager' }}
+    {% else %}
+      <img
+        src="{{ 'crest-logo.png' | asset_url }}"
+        alt="{{ shop.name }}"
+        width="120"
+        height="30"
+        loading="eager"
+      >
+    {% endif %}
+    <div class="logo-tag">
+      {{ 'crest.header.tagline_top' | t }}
+      <span class="v">{{ 'crest.header.tagline_bottom' | t }}</span>
+    </div>
+  </a>
+
+  {% if section.settings.menu != blank %}
+    <ul class="nav-links">
+      {% for link in section.settings.menu.links %}
+        <li>
+          <a
+            href="{{ link.url }}"
+            {% if link.active %}class="current" aria-current="page"{% endif %}
+          >
+            {{ link.title }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elsif settings.main_menu != blank and linklists[settings.main_menu] != blank %}
+    <ul class="nav-links">
+      {% for link in linklists[settings.main_menu].links %}
+        <li>
+          <a
+            href="{{ link.url }}"
+            {% if link.active %}class="current" aria-current="page"{% endif %}
+          >
+            {{ link.title }}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <ul class="nav-links">
+      <li>
+        <a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} class="current" aria-current="page"{% endif %}>
+          {{ 'crest.header.nav_home' | t }}
+        </a>
+      </li>
+      <li>
+        <a href="{{ routes.collections_url }}/all"{% if request.page_type == 'collection' %} class="current" aria-current="page"{% endif %}>
+          {{ 'crest.header.nav_solutions' | t }}
+        </a>
+      </li>
+      <li>
+        <a href="{{ pages['case-studies'].url | default: '#' }}">
+          {{ 'crest.header.nav_case_studies' | t }}
+        </a>
+      </li>
+      <li>
+        <a href="#">{{ 'crest.header.nav_industries' | t }}</a>
+      </li>
+      <li>
+        <a href="{{ pages['about'].url | default: '#' }}"{% if request.page_type == 'page' and page.handle == 'about' %} class="current" aria-current="page"{% endif %}>
+          {{ 'crest.header.nav_about' | t }}
+        </a>
+      </li>
+    </ul>
+  {% endif %}
+
+  <div class="nav-cluster">
+    {% if section.settings.show_status %}
+      <div class="nav-status">
+        <span class="dot" aria-hidden="true"></span>
+        {{ section.settings.status_label | default: settings.status_label }}
+      </div>
+    {% endif %}
+
+    <button
+      type="button"
+      class="theme-toggle"
+      data-theme-toggle
+      aria-label="{{ 'crest.header.theme_toggle' | t }}"
+    >
+      <svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="5"></circle>
+        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+      </svg>
+    </button>
+
+    {% if shop.customer_accounts_enabled %}
+      <a href="{{ routes.account_url }}" class="ghost-btn crest-header__account">
+        {{ 'crest.header.account' | t }}
+      </a>
+    {% endif %}
+
+    <a href="{{ routes.cart_url }}" class="ghost-btn crest-header__cart">
+      {{ 'crest.header.cart' | t }}
+      {% if cart.item_count > 0 %}
+        <span class="crest-header__cart-count">({{ cart.item_count }})</span>
+      {% endif %}
+    </a>
+
+    {% assign quote_url = section.settings.quote_url | default: settings.quote_url %}
+    {% if quote_url != blank %}
+      <a href="{{ quote_url }}" class="nav-cta">
+        {{ section.settings.quote_label | default: settings.quote_label }}
+      </a>
+    {% endif %}
+  </div>
+</nav>
+
+{% stylesheet %}
+  .crest-header__cart-count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .crest-header__account,
+  .crest-header__cart {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:crest.header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_status",
+      "label": "Show status badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "status_label",
+      "label": "Status badge label"
+    },
+    {
+      "type": "url",
+      "id": "quote_url",
+      "label": "Quote CTA link"
+    },
+    {
+      "type": "text",
+      "id": "quote_label",
+      "label": "Quote CTA label"
+    }
+  ]
+}
+{% endschema %}

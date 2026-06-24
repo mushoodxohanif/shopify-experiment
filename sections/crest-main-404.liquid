@@ -1,0 +1,26 @@
+<section class="section-pad crest-404">
+  <div class="kicker">
+    <span class="pre">//</span>
+    {{ '404.kicker' | t }}
+  </div>
+
+  <h1 class="section-title">{{ '404.title' | t }}</h1>
+  <p class="lead">{{ '404.not_found' | t }}</p>
+
+  <p class="crest-empty-actions crest-404-actions">
+    <a href="{{ routes.root_url }}" class="ghost-btn">
+      {{ '404.back_home' | t }}
+    </a>
+    <a href="{{ routes.all_products_collection_url }}" class="solid-btn">
+      {{ '404.back_to_shopping' | t }}
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </p>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": []
+}
+{% endschema %}

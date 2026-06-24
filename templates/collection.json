@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "crest-main-collection",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

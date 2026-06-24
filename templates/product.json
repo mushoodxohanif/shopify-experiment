@@ -1,0 +1,149 @@
+{
+  "sections": {
+    "breadcrumb": {
+      "type": "crest-product-breadcrumb",
+      "settings": {}
+    },
+    "hero": {
+      "type": "crest-product-hero",
+      "settings": {}
+    },
+    "details": {
+      "type": "crest-product-details",
+      "blocks": {
+        "packaging": {
+          "type": "accordion",
+          "settings": {
+            "title": "Packaging information",
+            "body": "<p>Single units packed in protective folding boxes; 6 units per master carton. Carton GTIN 4099854560601. Pallet quantity 144 units. Net weight 1.9 kg per luminaire.</p>"
+          }
+        },
+        "accessories": {
+          "type": "accordion",
+          "settings": {
+            "title": "Accessories (optional)",
+            "body": "<p>Surface mount brackets, suspension wire kits, through-wire connectors for continuous-row mounting, and motion/daylight sensor modules are available as add-ons.</p>"
+          }
+        },
+        "documents": {
+          "type": "accordion",
+          "settings": {
+            "title": "Documents & certificates",
+            "body": "<p>CE · CB · RoHS · SAA · BIS certified. Datasheet, IES/LDT photometric files, declaration of conformity and installation guide available for download.</p>"
+          }
+        },
+        "photometric": {
+          "type": "accordion",
+          "settings": {
+            "title": "Photometric & lighting design files",
+            "body": "<p>Download .ies and .ldt photometric files for use in DIALux and Relux lighting design software, plus ready-made layout templates for common bay spacings.</p>"
+          }
+        }
+      },
+      "block_order": ["packaging", "accessories", "documents", "photometric"],
+      "settings": {}
+    },
+    "comparison": {
+      "type": "crest-product-comparison",
+      "settings": {}
+    },
+    "applications": {
+      "type": "crest-product-applications",
+      "blocks": {
+        "production": {
+          "type": "application",
+          "settings": {
+            "title": "Production Halls",
+            "tab_label": "Production Halls",
+            "description": "The CR-T8 is the ideal solution for production halls where precise, glare-free lighting is crucial for process quality. IP65 sealing and IK08 impact resistance guarantee reliability in the toughest industrial environments.",
+            "default_image": "crest-app-production-halls.jpg"
+          }
+        },
+        "warehouses": {
+          "type": "application",
+          "settings": {
+            "title": "High-bay Warehouses",
+            "tab_label": "High-bay Warehouses",
+            "description": "Continuous-row mounting and a wide 120° beam deliver uniform illumination across racking aisles — eliminating the dark zones common to legacy fluorescent layouts.",
+            "default_image": "crest-app-warehouses.jpg"
+          }
+        },
+        "bottling": {
+          "type": "application",
+          "settings": {
+            "title": "Bottling & Beverage",
+            "tab_label": "Bottling & Beverage",
+            "description": "Sealed against washdown, humidity and condensation — proven across Pakistan's leading bottling plants, including the Lotte Akhtar Beverages retrofit.",
+            "default_image": "crest-app-bottling.jpg"
+          }
+        },
+        "food": {
+          "type": "application",
+          "settings": {
+            "title": "Food Processing",
+            "tab_label": "Food Processing",
+            "description": "Hygiene-grade, flicker-free light with a smooth sealed body that resists dust and moisture ingress — built for cold and dry processing zones alike.",
+            "default_image": "crest-app-food-processing.jpg"
+          }
+        },
+        "textile": {
+          "type": "application",
+          "settings": {
+            "title": "Textile Mills",
+            "tab_label": "Textile Mills",
+            "description": "High-lux, low-glare output improves quality control on loom lines, while the 50,000-hour rating slashes the maintenance interruptions that plague spinning floors.",
+            "default_image": "crest-app-textile.jpg"
+          }
+        }
+      },
+      "block_order": ["production", "warehouses", "bottling", "food", "textile"],
+      "settings": {}
+    },
+    "related": {
+      "type": "crest-product-related",
+      "settings": {}
+    },
+    "results": {
+      "type": "crest-product-results",
+      "blocks": {
+        "stat_energy": {
+          "type": "stat",
+          "settings": {
+            "value": "50%",
+            "label": "Energy consumption reduced vs. the legacy 120W fluorescent system"
+          }
+        },
+        "stat_savings": {
+          "type": "stat",
+          "settings": {
+            "value": "7M+ PKR",
+            "label": "Saved per year in electricity for lighting — payback in 18 months"
+          }
+        },
+        "stat_brightness": {
+          "type": "stat",
+          "settings": {
+            "value": "80%",
+            "label": "Brightness improvement on the production floor (150 → 280 Lux)"
+          }
+        }
+      },
+      "block_order": ["stat_energy", "stat_savings", "stat_brightness"],
+      "settings": {}
+    },
+    "contact": {
+      "type": "crest-product-contact",
+      "settings": {}
+    }
+  },
+  "order": [
+    "breadcrumb",
+    "hero",
+    "details",
+    "comparison",
+    "applications",
+    "related",
+    "results",
+    "contact"
+  ]
+}

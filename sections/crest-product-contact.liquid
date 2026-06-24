@@ -1,0 +1,162 @@
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-vis" aria-hidden="true">
+      <svg class="bg-c" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M318 292 A150 150 0 1 1 318 108 C 300 150 255 166 224 172"></path>
+      </svg>
+      <svg class="prod-render" viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cf-met-{{ section.id }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f3f5"></stop><stop offset="0.5" stop-color="#aeb6bf"></stop><stop offset="1" stop-color="#6b727b"></stop></linearGradient>
+          <linearGradient id="cf-glow-{{ section.id }}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffbe5"></stop><stop offset="0.5" stop-color="#ffffff"></stop><stop offset="1" stop-color="#e8edf0"></stop></linearGradient>
+        </defs>
+        <g transform="rotate(-18 260 100)">
+          <rect x="60" y="78" width="400" height="44" rx="10" fill="url(#cf-met-{{ section.id }})"></rect>
+          <rect x="74" y="88" width="372" height="24" rx="5" fill="url(#cf-glow-{{ section.id }})"></rect>
+          <rect x="74" y="88" width="372" height="24" rx="5" fill="#fff" opacity="0.2"></rect>
+          <ellipse cx="60" cy="100" rx="9" ry="22" fill="#8a9098"></ellipse>
+          <ellipse cx="460" cy="100" rx="9" ry="22" fill="#8a9098"></ellipse>
+        </g>
+      </svg>
+    </div>
+
+    <div class="contact-form">
+      <div class="cf-tabs" role="tablist" aria-label="{{ 'crest.product.contact_tabs_label' | t }}">
+        <button type="button" class="cf-tab" data-cf="sample" role="tab">{{ 'crest.product.contact_tab_sample' | t }}</button>
+        <button type="button" class="cf-tab active" data-cf="ask" role="tab" aria-selected="true">{{ 'crest.product.contact_tab_ask' | t }}</button>
+      </div>
+
+      <p class="cf-intro">{{ section.settings.intro | replace: '[product]', product.title }}</p>
+
+      {%- form 'contact', id: 'crest-contact-form', class: 'crest-contact-form' -%}
+        <input type="hidden" name="contact[product]" value="{{ product.title }}">
+        <input type="hidden" name="contact[sku]" value="{{ product.selected_or_first_available_variant.sku }}">
+        <input type="hidden" name="contact[product_url]" value="{{ shop.url }}{{ product.url }}">
+
+        {%- if form.posted_successfully? -%}
+          <p class="cf-success" role="status">{{ 'crest.product.contact_success' | t }}</p>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <p class="cf-error" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+
+        <div class="f-row">
+          <input
+            class="f-in"
+            type="text"
+            name="contact[name]"
+            id="ContactForm-name-{{ section.id }}"
+            autocomplete="name"
+            placeholder="{{ 'crest.product.contact_name' | t }}"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            required
+          >
+          <input
+            class="f-in"
+            type="email"
+            name="contact[email]"
+            id="ContactForm-email-{{ section.id }}"
+            autocomplete="email"
+            placeholder="{{ 'crest.product.contact_email' | t }}"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            required
+          >
+          <input
+            class="f-in"
+            type="tel"
+            name="contact[phone]"
+            id="ContactForm-phone-{{ section.id }}"
+            autocomplete="tel"
+            placeholder="{{ 'crest.product.contact_phone' | t }}"
+            value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+          >
+        </div>
+
+        <textarea
+          class="f-ta"
+          name="contact[body]"
+          id="ContactForm-body-{{ section.id }}"
+          placeholder="{{ 'crest.product.contact_message' | t }}"
+          required
+        >{% if form.body %}{{ form.body }}{% endif %}</textarea>
+
+        {%- if section.settings.show_attachment_hint -%}
+          <div class="f-attach">
+            <span class="hint">{{ 'crest.product.contact_attachment_hint' | t }}</span>
+          </div>
+        {%- endif -%}
+
+        <label class="f-consent">
+          <input type="checkbox" name="contact[consent]" value="yes" required>
+          <span>
+            {{ section.settings.consent_text }}
+            {%- if section.settings.privacy_url != blank -%}
+              <a href="{{ section.settings.privacy_url }}">{{ 'crest.product.contact_privacy' | t }}</a>
+            {%- endif -%}
+          </span>
+        </label>
+
+        <button type="submit" class="cf-submit">
+          {{ 'crest.product.contact_submit' | t }}
+          <span class="arrow">→</span>
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .cf-success {
+    color: var(--green);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .cf-error {
+    color: #f87171;
+    margin-bottom: 16px;
+  }
+
+  .crest-contact-form .f-in,
+  .crest-contact-form .f-ta {
+    width: 100%;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product contact",
+  "class": "crest-product-contact",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Do you need a quote or have any questions about [product]? Leave your contact details and our team will reply within one business day.",
+      "info": "Use [product] as a placeholder for the product title."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_attachment_hint",
+      "label": "Show attachment hint",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "consent_text",
+      "label": "Consent text",
+      "default": "I agree to receive commercial information from Crest LED (Pvt) Ltd. via electronic communication and to use email for marketing purposes."
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "Privacy policy URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product contact"
+    }
+  ]
+}
+{% endschema %}
