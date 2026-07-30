@@ -4,8 +4,10 @@
 
 This repo is a **Shopify Online Store 2.0 theme** ("Crest") — Liquid templates + vanilla JS/CSS.
 There is no `package.json`, no lockfile, and no local web server. Dev tooling is the
-**Shopify CLI** (installed by the startup update script via `npm install -g @shopify/cli`,
-onto the user npm prefix `~/.npm-global`, which is added to `PATH` in `~/.bashrc`).
+**Shopify CLI** (installed by the startup update script via
+`npm install -g --prefix "$HOME/.npm-global" @shopify/cli`; `~/.npm-global/bin` is added to
+`PATH` in `~/.bashrc`). A per-command `--prefix` is used instead of a persistent npm `prefix`
+setting because a global npm `prefix` in `~/.npmrc` conflicts with nvm.
 
 ### Services / commands
 
